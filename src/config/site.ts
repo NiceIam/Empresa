@@ -24,7 +24,7 @@ export const site = {
     whatsapp: '573103168533',
     phone: '+573103168533',
     phoneDisplay: '+57 310 316 8533',
-    email: 'ventas@mavenfilms.com.co',
+    email: 'ventas@mavenfilms.co',
     whatsappGreeting: 'Hola Maven Films, quiero cotizar películas para vidrio.',
   },
 
