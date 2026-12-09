@@ -19,7 +19,7 @@ export default defineConfig({
   image: { responsiveStyles: true },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(gracias|404)\/?$/.test(page),
+      filter: (page) => !/\/(gracias|whatsapp|404)\/?$/.test(page),
       i18n: { defaultLocale: 'es', locales: { es: 'es-CO' } },
       changefreq: 'weekly',
       lastmod: new Date(),

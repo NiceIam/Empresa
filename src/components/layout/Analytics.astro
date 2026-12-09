@@ -1,18 +1,20 @@
 ---
-/** Carga GA4 y el píxel de Meta solo si están configurados en src/config/site.ts. */
+/** Carga GA4, la etiqueta de Google Ads y el píxel de Meta solo si están configurados en src/config/site.ts. */
 import { site } from '@/config/site';
-const { ga4, metaPixel } = site.integrations;
+const { ga4, googleAds, metaPixel } = site.integrations;
+// gtag.js es uno solo: se carga con el primer ID disponible y se configura cada ID.
+const gtagIds = [ga4, googleAds].filter(Boolean);
 ---
 
 {
-  ga4 && (
+  gtagIds.length > 0 && (
     <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`} />
-      <script is:inline define:vars={{ ga4 }}>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gtagIds[0]}`} />
+      <script is:inline define:vars={{ gtagIds }}>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', ga4);
+        gtagIds.forEach(function (id) { gtag('config', id); });
       </script>
     </>
   )

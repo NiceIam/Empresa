@@ -67,6 +67,8 @@ export const site = {
   integrations: {
     /** ID de Google Analytics 4, ej. G-XXXXXXXXXX */
     ga4: '',
+    /** ID de la etiqueta de Google Ads, ej. AW-123456789 (Objetivos → Conversiones). */
+    googleAds: '',
     /** Código de verificación de Google Search Console (solo el valor de content). */
     googleSiteVerification: '',
     /** Código de verificación de Bing Webmaster Tools. */

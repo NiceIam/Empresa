@@ -1,0 +1,33 @@
+---
+/**
+ * Página puente para campañas de Google Ads.
+ * Google Ads cuenta una conversión cuando se carga una URL propia con la etiqueta instalada;
+ * WhatsApp es un dominio ajeno, así que el anuncio apunta aquí y esta página redirige al chat.
+ * No se enlaza desde el sitio, está fuera del sitemap y bloqueada en robots.txt.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { whatsappUrl } from '@/config/site';
+
+const destino = whatsappUrl('Hola Maven Films, quiero hablar con un asesor sobre películas para vidrio.');
+---
+
+<BaseLayout title="Abriendo WhatsApp" description="Te llevamos al chat de WhatsApp de Maven Films." noindex>
+  <section class="relative isolate grid min-h-[80dvh] place-items-center overflow-hidden bg-petroleo-950 px-5 pt-28 pb-20 text-center text-white">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_30%,rgb(47_99_118_/_0.5),transparent_70%)]"></div>
+    <div class="max-w-xl">
+      <h1 class="text-4xl font-semibold !text-white sm:text-5xl">Abriendo WhatsApp…</h1>
+      <p class="mt-5 text-lg leading-relaxed text-white/75">Te llevamos al chat con un asesor de Maven Films. Si no se abre solo, toca el botón.</p>
+      <div class="mt-10 flex justify-center">
+        <a href={destino} class="btn btn-whatsapp text-base"><Icon name="whatsapp" class="size-5" /> Abrir WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- La pausa deja que la etiqueta de Google registre la visita antes de salir. replace() evita que "atrás" repita la redirección. -->
+  <script is:inline define:vars={{ destino }}>
+    setTimeout(function () {
+      location.replace(destino);
+    }, 800);
+  </script>
+</BaseLayout>
